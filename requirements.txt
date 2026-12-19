@@ -1,8 +1,5 @@
-pyTelegramBotAPI
-Telethon
-python-dotenv
-requests
-Pillow
-APScheduler
-pytz
-Flask
+pyTelegramBotAPI>=4.16,<5
+Telethon>=1.34,<2
+Flask>=3.0,<4
+requests>=2.31,<3
+psycopg2-binary>=2.9.9,<3
