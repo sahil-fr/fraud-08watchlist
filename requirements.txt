@@ -5,3 +5,4 @@ requests
 Pillow
 APScheduler
 pytz
+Flask
