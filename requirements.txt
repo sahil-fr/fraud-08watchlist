@@ -1,0 +1,7 @@
+pyTelegramBotAPI
+Telethon
+python-dotenv
+requests
+Pillow
+APScheduler
+pytz
