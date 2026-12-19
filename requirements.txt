@@ -1,10 +1,9 @@
 pyTelegramBotAPI
 Telethon
-Flask
-requests
-aiohttp
-psycopg2-binary
-pytz
-Pillow
-qrcode[pil]
 python-dotenv
+requests
+Pillow
+APScheduler>=3.10,<4
+pytz
+Flask
+psycopg2-binary
