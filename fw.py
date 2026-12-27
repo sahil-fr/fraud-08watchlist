@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 
 import pytz
+from flask import Flask
 import sqlite3
 from pg_store import get_db
 import requests
@@ -41,6 +42,21 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 from telethon.tl.types import User as TLUser
 
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Middleman Bot is running live!"
+
+def run_flask():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+
+# Flask ko background thread mein start karna
+flask_thread = threading.Thread(target=run_flask)
+flask_thread.daemon = True
+flask_thread.start()
 
 
 try:
