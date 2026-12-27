@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 
 import pytz
 import sqlite3
+from flask import Flask
 from pg_store import get_db
 import requests
 import telebot
@@ -48,6 +49,22 @@ try:
     load_dotenv()
 except Exception:
     pass
+
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return "Fraudswatchlist Bot is running live!"
+
+def run_flask():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+
+# Flask ko background thread mein start karna
+flask_thread = threading.Thread(target=run_flask)
+flask_thread.daemon = True
+flask_thread.start()
 
 def _require_env(name):
     value = os.getenv(name)
